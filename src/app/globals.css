@@ -1,0 +1,289 @@
+/* 대구대학교 시설 통합 예약 시스템 - 글로벌 CSS 시스템 */
+@import "tailwindcss";
+
+:root {
+    --bg-base: #0b0f19; /* 깊은 슬레이트 블랙 */
+    --bg-surface: #151f32; /* 글래스 카드 배경 */
+    --bg-surface-hover: #1e2d4a;
+    --border-color: #243557; /* 옅은 파란빛 테두리 */
+    
+    /* 대구대 시그니처 테마 컬러 */
+    --school-green: #0f5132; /* 대구대 딥 그린 */
+    --primary-color: #10b981; /* 에메랄드 민트 */
+    --primary-hover: #059669;
+    --primary-light: rgba(16, 185, 129, 0.15);
+    
+    --secondary-color: #f59e0b; /* 앰버 골드 */
+    --secondary-hover: #d97706;
+    --secondary-light: rgba(245, 158, 11, 0.15);
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-disabled: #475569;
+
+    --status-pending: #f59e0b;
+    --status-approved: #10b981;
+    --status-using: #06b6d4;
+    --status-completed: #64748b;
+    --status-rejected: #ef4444;
+    --status-noshow: #ec4899;
+
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    
+    --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.35);
+}
+
+.light-theme {
+    --bg-base: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #f1f5f9;
+    --border-color: #e2e8f0;
+    
+    --school-green: #198754;
+    --primary-color: #059669;
+    --primary-hover: #047857;
+    --primary-light: rgba(5, 150, 105, 0.1);
+    
+    --secondary-color: #d97706;
+    --secondary-hover: #b45309;
+    --secondary-light: rgba(217, 119, 6, 0.1);
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-disabled: #94a3b8;
+
+    --shadow-premium: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    --shadow-glow: 0 0 15px rgba(5, 150, 105, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-premium);
+}
+
+.glass-card-hover:hover {
+    background-color: var(--bg-surface-hover);
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Typography */
+h1, h2, h3, h4 {
+    font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+}
+
+/* Button UI */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: #ffffff;
+}
+.btn-primary:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+.btn-secondary:hover {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--text-secondary);
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--secondary-color), var(--secondary-hover));
+    color: #ffffff;
+}
+
+.btn-danger {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+}
+.btn-danger:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+/* Badges for Statuses */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 9999px;
+    text-transform: uppercase;
+}
+
+.badge-pending {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--status-pending);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-approved {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--status-approved);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-using {
+    background-color: rgba(6, 182, 212, 0.15);
+    color: var(--status-using);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.badge-completed {
+    background-color: rgba(100, 116, 139, 0.15);
+    color: var(--status-completed);
+    border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.badge-rejected {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--status-rejected);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-noshow {
+    background-color: rgba(236, 72, 153, 0.15);
+    color: var(--status-noshow);
+    border: 1px solid rgba(236, 72, 153, 0.3);
+}
+
+/* Time slots booking grid */
+.time-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+}
+
+.slot-box {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-surface);
+    border-radius: var(--radius-md);
+    padding: 16px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.slot-box.available:hover {
+    border-color: var(--primary-color);
+    background-color: var(--primary-light);
+}
+
+.slot-box.selected {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.slot-box.booked {
+    background-color: var(--border-color);
+    color: var(--text-disabled);
+    cursor: not-allowed;
+    border-color: transparent;
+    opacity: 0.5;
+}
+
+/* Pulse QR code simulator styling */
+.qr-frame {
+    width: 220px;
+    height: 220px;
+    border: 4px solid var(--primary-color);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-glow);
+    position: relative;
+}
+
+.qr-pulse-line {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background-color: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-color);
+    animation: qrScan 2.5s infinite linear;
+}
+
+@keyframes qrScan {
+    0% { top: 0%; }
+    50% { top: 100%; }
+    100% { top: 0%; }
+}
+
+/* Responsive grid layouts */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Print Setup for generating PDF reports */
+@media print {
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .print-card {
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        page-break-inside: avoid;
+    }
+}
